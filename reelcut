@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# reelcut for Git Bash / macOS / Linux shells. See cf/cli.py.
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -x "$DIR/.venv/Scripts/python.exe" ]; then PY="$DIR/.venv/Scripts/python.exe"; else PY="$DIR/.venv/bin/python"; fi
+exec "$PY" "$DIR/reelcut.py" "$@"

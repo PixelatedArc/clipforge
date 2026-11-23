@@ -71,6 +71,16 @@ not on public networks.
   **Resume**. **Stop** cancels it; finished reels are kept, and **Run again** restarts a stopped search.
 - ClipForge runs at low priority and leaves CPU cores free, so other apps stay usable while it works.
 
+## Command line (`reelcut`)
+The same pipeline without the browser UI, for scripts and automation:
+```
+reelcut --input <video file or YouTube URL> --out <folder> --max-clips 4 --min-sec 15 --max-sec 60 ^
+        --streamer "Creator" --game "Topic" --extra-hashtags "#ad #campaigntag" --hook "Custom hook for clip 1"
+```
+It writes the reels, `<reel>_upload.txt`, `UPLOAD_KIT.txt` and a `manifest.json` (times, score, reasons and upload
+text per reel) to `--out`. Exit code 0 means at least one reel rendered. `reelcut --help` lists every option.
+Add the ClipForge folder to your PATH to run it from anywhere (`reelcut.bat` in cmd/PowerShell, `reelcut` in Git Bash).
+
 ## Good to know
 - **Low quality (360p) warning:** some office/school networks block YouTube's HD streams. Use a home
   network, or download the video yourself and attach the file **together with the link**. You still

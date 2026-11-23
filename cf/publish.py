@@ -40,18 +40,15 @@ def _tag(s):
 
 
 def hashtags(game, streamer, platform, extra=""):
-    tags = []
+    # Your own tags go first so the per-platform limit never cuts them (campaigns often require specific tags)
+    tags = [t if t.startswith("#") else "#" + t for t in re.split(r"[\s,]+", extra or "") if t.strip("#")]
     g = (game or "").lower()
-    for key, lst in _GAME_TAGS.items():
-        if key in g:
-            tags += lst
-    if not tags and game:
-        tags.append(_tag(game))
+    game_tags = [t for key, lst in _GAME_TAGS.items() if key in g for t in lst]
+    tags += game_tags or ([_tag(game)] if game else [])
     if streamer:
         tags.append(_tag(streamer))
     tags += _PLATFORM_TAGS.get(platform, [])
     tags += _GENERIC_TAGS
-    tags += [t if t.startswith("#") else "#" + t for t in re.split(r"[\s,]+", extra or "") if t.strip("#")]
     out, seen = [], set()
     for t in tags:
         if t and t.lower() not in seen:

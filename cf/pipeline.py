@@ -320,9 +320,10 @@ def _render(p, clip_ids, opts):
     ctx["channel"] = p.get("channel")
     ctx["streamer"] = us.get("streamer") or p.get("channel") or ""
     ctx["ai_on"] = bool(user_settings.ai_endpoint(us))
+    ctx.update({k: v for k, v in (opts.get("ctx_override") or {}).items() if v})  # reelcut: per-campaign credit
     proj = {"source": p["source"], "words": p["_words"], "source_lang": p.get("source_lang"), "dir": p["dir"],
             "info": p["info"], "crop": p.get("crop"), "ctx": ctx}
-    out_dir = os.path.join(config.OUTPUT, render.safe_name(p.get("title") or p["id"]))
+    out_dir = opts.get("out_dir") or os.path.join(config.OUTPUT, render.safe_name(p.get("title") or p["id"]))
     os.makedirs(out_dir, exist_ok=True)
     p["output_dir"] = out_dir
     by_id = {c["id"]: c for c in p["clips"]}
