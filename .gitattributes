@@ -3,3 +3,4 @@
 *.bat text eol=crlf
 *.mp4 binary
 *.png binary
+reelcut text eol=lf
