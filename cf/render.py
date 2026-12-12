@@ -501,13 +501,19 @@ def render_clip(project, clip, opts, out_path, log):
         vf.append("drawbox=x=0:y=0:w=iw:h=ih:color=white@0.8:t=fill:enable='between(t,%.3f,%.3f)'" % (T, T + 0.07))
     if ending == "fade":
         vf.append("fade=t=out:st=%.3f:d=0.5" % max(0.0, D - 0.5))
-    if opts.get("progress", True):
-        vf.append("drawbox=x=0:y=0:w='max(2,iw*t/%.3f)':h=%d:color=0xFFD000@0.95:t=fill" % (D, max(6, Hd // 190)))
-    vf.append("ass=subs.ass")
+    post = ["ass=subs.ass"]
     enc = config.video_encoder()
     if enc == "h264_qsv":
-        vf.append("format=nv12")
-    parts.append("[lv]" + ",".join(vf) + "[v]")
+        post.append("format=nv12")
+    if opts.get("progress", True):
+        # Progress bar: a colour strip slid in with overlay (evaluated per frame).
+        # drawbox can't do this: inside drawbox, `t` is thickness, not time, and ffmpeg 9 rejects it.
+        parts.append("[lv]" + ",".join(vf or ["null"]) + "[pv]")
+        parts.append("color=c=0xFFD000@0.95:s=%dx%d:r=30,format=yuva420p[pbar]" % (Wd, max(6, Hd // 190)))
+        parts.append("[pv][pbar]overlay=x='-w+w*t/%.3f':y=0:eval=frame:shortest=1,format=yuv420p,%s[v]"
+                     % (D, ",".join(post)))
+    else:
+        parts.append("[lv]" + ",".join(vf + post) + "[v]")
 
     # --- audio
     cur = "ca"
