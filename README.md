@@ -1,3 +1,5 @@
+> **Archived (2026-12-20).** ClipForge is no longer developed in this repo: it was merged into a private project. This copy stays here, read-only, as it was.
+
 # ClipForge ✂
 
 **A free, local YouTube-to-Shorts clipper.** Paste a YouTube link (or attach a video file) and ClipForge
